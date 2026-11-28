@@ -316,7 +316,7 @@ Object.assign(T.en,{tabTests:"Tests",tabFaq:"FAQ",tabAbout:"About",tabFb:"Feedba
 const A={ar:{
  how:"إزاي تستخدم لابورا",
  steps:["خد كارت تحليلك وامسح الـ QR اللي عليه، أو اكتب الكود المكتوب على الكارت.","هيتفتحلك تحليلك بس، وفيه هل محتاج صيام وإيه اللي تعمله قبل السحب وبعده.","اتبع التعليمات، ولو عندك أي سؤال اسأل دكتورك أو المعمل."],
- tips:"جهّزي نفسك قبل التحليل",
+ tips:"جهّز نفسك قبل التحليل",
  tipl:["خد معاك ورقة التحاليل من الدكتور، وبطاقتك لو المعمل طلبها.","قول للمعمل على أي أدوية أو مكملات بتاخدها، ومن غير ما توقف أي دوا من نفسك.","نام كفاية في الليلة اللي قبل السحب وابعد عن المجهود العنيف.","البس هدوم كُمّها يتشمّر بسهولة لحد الكوع.","اشرب مياه بشكل عادي، ولو التحليل بصيام فالمياه بس هي المسموحة.","لو حسيت بدوخة أثناء السحب أو بعده، اقعد وبلّغ الفني على طول."],
  ask:"كلّم دكتورك أو المعمل الأول لو",
  askl:["حامل أو مرضعة.","بتاخد مسيّل للدم، أو أنسولين، أو كورتيزون.","بتاخد مكملات زي البيوتين أو الحديد أو فيتامين د.","عندك مرض مزمن أو اتعرضت لنقل دم أو نزيف قريب."],
@@ -349,9 +349,9 @@ function showTab(id){
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 document.getElementById('fbJump').addEventListener('click',()=>showTab('fb'));
 
-Object.assign(T.ar,{login:"تسجيل الدخول",logout:"خروج",cancel:"إلغاء",email:"الإيميل",pass:"الباسورد (6 حروف على الأقل)",inT:"سجّلي دخولك",upT:"إنشاء حساب",inGo:"دخول",upGo:"إنشاء الحساب",toUp:"معندكيش حساب؟ أنشئي واحد",toIn:"عندك حساب؟ ادخلي",bad:T.ar.bad,uExists:"الإيميل ده مسجّل قبل كده. ادخلي بيه.",uNo:"مفيش حساب بالإيميل ده. أنشئي حساب جديد.",uBad:"الباسورد غلط.",fbNeed:"سجّلي دخولك الأول عشان تبعتي رأيك.",fbGateTxt:"لازم تسجّلي دخول عشان تبعتي رأيك.",hello:"مسجّلة دخول بـ "});
+Object.assign(T.ar,{login:"تسجيل الدخول",logout:"خروج",cancel:"إلغاء",email:"الإيميل",pass:"الباسورد (6 حروف على الأقل)",inT:"سجّل دخولك",upT:"إنشاء حساب",inGo:"دخول",upGo:"إنشاء الحساب",toUp:"معندكش حساب؟ أنشئ واحد",toIn:"عندك حساب؟ ادخل",bad:T.ar.bad,uExists:"الإيميل ده مسجّل قبل كده. ادخل بيه.",uNo:"مفيش حساب بالإيميل ده. أنشئ حساب جديد.",uBad:"الباسورد غلط.",fbNeed:"سجّل دخولك الأول عشان تبعت رأيك.",fbGateTxt:"لازم تسجّل دخول عشان تبعت رأيك.",hello:"مسجّل دخول بـ "});
 Object.assign(T.en,{login:"Sign in",logout:"Sign out",cancel:"Cancel",email:"Email",pass:"Password (at least 6 characters)",inT:"Sign in",upT:"Create account",inGo:"Sign in",upGo:"Create account",toUp:"No account? Create one",toIn:"Have an account? Sign in",uExists:"That email is already registered. Sign in with it.",uNo:"No account with that email. Create a new one.",uBad:"Wrong password.",fbNeed:"Please sign in first to send feedback.",fbGateTxt:"Sign in to send your feedback.",hello:"Signed in as "});
-Object.assign(T.ar,{print:"اطبعي أو احفظي PDF"});Object.assign(T.en,{print:"Print or save as PDF"});
+Object.assign(T.ar,{print:"اطبع أو احفظ PDF"});Object.assign(T.en,{print:"Print or save as PDF"});
 const SRC={ref:'',doc:''};
 if(SRC.ref||SRC.doc){T.ar.src='المصدر: '+SRC.ref+' · مراجعة: '+SRC.doc;T.en.src='Source: '+SRC.ref+' · Reviewed by: '+SRC.doc}
 let user=null,authMode='in';
