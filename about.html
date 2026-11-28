@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عن Labora</title>
+<meta name="description" content="تعرّفي على Labora وإزاي بنراجع المحتوى.">
+<meta name="theme-color" content="#0a2551">
+<meta property="og:title" content="عن Labora"><meta property="og:description" content="تعرّفي على Labora وإزاي بنراجع المحتوى."><meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="about">
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html"><img src="assets/mascot.png" alt="" width="34" height="34">Labora</a>
+  <nav class="nav" id="nav" aria-label="القايمة الرئيسية"><a href="index.html">الرئيسية</a><a href="tests.html">التحاليل</a><a href="faq.html">أسئلة شائعة</a><a href="labs.html">المعامل</a><a href="about.html" aria-current="page">عن Labora</a><a href="contact.html">تواصل</a><a href="feedback.html">فيدباك</a></nav>
+  <span class="top-sp"></span>
+  <button class="ib theme" id="themeBtn" type="button" aria-label="تغيير الوضع"></button>
+  <button class="ib" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="القايمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<section class="hero sm"><div class="hero-in" style="display:block"><a class="crumb" href="index.html">← الرئيسية</a><h1>عن Labora</h1><p>اتحضّر صح قبل تحليلك.</p></div></section>
+<main class="wrap page">
+<div class="card prose"><h3>إحنا مين؟</h3><p>Labora مبادرة بتساعدك تتحضّري صح قبل أي تحليل: تصومي ولا لأ، تبعدي عن إيه، وتعملي إيه بعد السحب. هدفنا إن نتيجتك تطلع دقيقة وإنك تروحي المعمل مطمّنة.</p></div>
+<div class="card prose" style="margin-top:12px"><h3>إزاي بتشتغل الكروت؟</h3><p>كل تحليل ليه كارت عليه QR وكود. بتمسحي الـ QR أو بتكتبي الكود، فبتفتحلك صفحة التحليل.</p></div>
+<div class="card prose" style="margin-top:12px"><h3>المحتوى والمراجعة</h3><p>المصدر: <b id="aRef"></b><br>مراجعة: <b id="aRev"></b></p><p style="color:var(--muted);font-size:14px;margin:0">المعلومات هنا للتوعية العامة ومش بديل عن كلام دكتورك أو تعليمات المعمل.</p></div>
+<script>window.addEventListener('DOMContentLoaded',()=>{document.getElementById('aRef').textContent=CONFIG.reference;document.getElementById('aRev').textContent=CONFIG.reviewer})</script>
+</main>
+<div class="wrap" style="flex:none"><footer>
+  <div class="tag">PREPARE BEFORE YOU TEST.</div>
+  <div class="links"><a href="index.html">الرئيسية</a><a href="tests.html">التحاليل</a><a href="faq.html">أسئلة شائعة</a><a href="labs.html">المعامل</a><a href="about.html">عن Labora</a><a href="contact.html">تواصل</a><a href="feedback.html">فيدباك</a></div>
+  <div>المعلومات هنا للتوعية العامة ومش بديل عن كلام دكتورك أو تعليمات المعمل. لو عندك حالة خاصة أو بتاخد أدوية، اسأل دكتورك أو المعمل.</div>
+  <div style="margin-top:8px">المصدر: <span id="fRef"></span> · مراجعة: <span id="fRev"></span></div>
+  <div style="margin-top:8px">تابعنا على إنستجرام: <a href="https://www.instagram.com/_labora.beforeyou/" target="_blank" rel="noopener">@_labora.beforeyou</a></div>
+</footer></div>
+<script src="assets/data.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script>document.getElementById('fRef').textContent=CONFIG.reference;document.getElementById('fRev').textContent=CONFIG.reviewer;</script>
+</body>
+</html>

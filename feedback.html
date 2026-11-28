@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فيدباك · Labora</title>
+<meta name="description" content="قوليلنا رأيك أو اقتراحك أو تحليل ناقص.">
+<meta name="theme-color" content="#0a2551">
+<meta property="og:title" content="فيدباك · Labora"><meta property="og:description" content="قوليلنا رأيك أو اقتراحك أو تحليل ناقص."><meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="feedback">
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html"><img src="assets/mascot.png" alt="" width="34" height="34">Labora</a>
+  <nav class="nav" id="nav" aria-label="القايمة الرئيسية"><a href="index.html">الرئيسية</a><a href="tests.html">التحاليل</a><a href="faq.html">أسئلة شائعة</a><a href="labs.html">المعامل</a><a href="about.html">عن Labora</a><a href="contact.html">تواصل</a><a href="feedback.html" aria-current="page">فيدباك</a></nav>
+  <span class="top-sp"></span>
+  <button class="ib theme" id="themeBtn" type="button" aria-label="تغيير الوضع"></button>
+  <button class="ib" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="القايمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<section class="hero sm"><div class="hero-in" style="display:block"><a class="crumb" href="index.html">← الرئيسية</a><h1>فيدباك</h1><p>رأيك بيساعدنا نتحسّن.</p></div></section>
+<main class="wrap page">
+<form class="card" id="fbForm" novalidate style="position:relative">
+ <fieldset class="fld"><legend>تقييمك للموقع</legend><div class="stars" id="stars" role="group" aria-label="التقييم من 1 إلى 5"></div></fieldset>
+ <div class="fld"><label for="fType">نوع الرسالة</label><select id="fType" name="type"><option value="suggestion">اقتراح</option><option value="problem">مشكلة</option><option value="missing-test">تحليل ناقص</option><option value="other">حاجة تانية</option></select></div>
+ <div class="fld"><label for="fTest">بخصوص تحليل معيّن (اختياري)</label><select id="fTest" name="test"><option value="">— مش محدد —</option></select></div>
+ <div class="fld"><label for="fMsg">رسالتك</label><textarea id="fMsg" name="message" maxlength="1500" placeholder="اكتبي هنا..."></textarea></div>
+ <div class="fld"><label for="fContact">موبايل أو إيميل لو عاوزانا نرد (اختياري)</label><input id="fContact" name="contact" type="text" autocomplete="off" dir="ltr" style="text-align:right"></div>
+ <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <button class="btn-p" type="submit">إرسال</button>
+ <div id="fOut" hidden style="margin-top:14px"></div>
+</form>
+</main>
+<div class="wrap" style="flex:none"><footer>
+  <div class="tag">PREPARE BEFORE YOU TEST.</div>
+  <div class="links"><a href="index.html">الرئيسية</a><a href="tests.html">التحاليل</a><a href="faq.html">أسئلة شائعة</a><a href="labs.html">المعامل</a><a href="about.html">عن Labora</a><a href="contact.html">تواصل</a><a href="feedback.html">فيدباك</a></div>
+  <div>المعلومات هنا للتوعية العامة ومش بديل عن كلام دكتورك أو تعليمات المعمل. لو عندك حالة خاصة أو بتاخد أدوية، اسأل دكتورك أو المعمل.</div>
+  <div style="margin-top:8px">المصدر: <span id="fRef"></span> · مراجعة: <span id="fRev"></span></div>
+  <div style="margin-top:8px">تابعنا على إنستجرام: <a href="https://www.instagram.com/_labora.beforeyou/" target="_blank" rel="noopener">@_labora.beforeyou</a></div>
+</footer></div>
+<script src="assets/data.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script>document.getElementById('fRef').textContent=CONFIG.reference;document.getElementById('fRev').textContent=CONFIG.reviewer;</script>
+</body>
+</html>
