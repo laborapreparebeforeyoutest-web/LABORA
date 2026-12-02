@@ -762,16 +762,108 @@ function acd(){
   const w=open('','_blank');if(!w)return;const d=new Date(),E=en(),sc=k?P[k].sc+'/'+P[k].n:[1,2,3].map(j=>P[j].sc+'/'+P[j].n).join(' · ');
   const no='LB-'+(k||'F')+'-'+Math.abs([...(em()+k+d.toDateString())].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)).toString(36).toUpperCase();
   const t=E?(k?'Certificate of Level '+k+' Completion':'Certificate of Training Completion (All 3 Levels)'):(k?'شهادة إتمام المستوى '+['','الأول','الثاني','الثالث'][k]:'شهادة إتمام التدريب (المستويات الثلاثة)');
-  w.document.write(`<html dir="${E?'ltr':'rtl'}" lang="${E?'en':'ar'}"><head><meta charset="utf-8"><title>Labora</title></head><body style="font-family:serif;text-align:center;padding:50px;border:8px double #0a2551;margin:16px;color:#0a2551"><h1>${E?'Labora Academy':'أكاديمية لابورا'}</h1><h2>${t}</h2><p>${E?'This is to certify that':'تشهد المنصة بأن'}</p><h2>${esc((user&&user.name)||em())}</h2><p>${E?'has completed the training and passed the assessment. Score:':'أتمّ التدريب واجتاز التقييم. النتيجة:'} ${sc}</p><p>${d.toLocaleDateString(E?'en-GB':'ar-EG')}</p><p style="font-size:12px">${E?'Serial':'الرقم التسلسلي'}: ${no}<br>${E?'Internal platform certificate, not an official accreditation':'شهادة داخلية من المنصة، وليست اعتمادًا رسميًا'}</p><button onclick="print()">${E?'Print':'طباعة'}</button></div>
-<script>
-function lbToast(message){const t=document.getElementById('lb-toast');if(!t)return;t.textContent=message;t.classList.add('show');clearTimeout(window.__lbToastTimer);window.__lbToastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
-function lbOpenSection(name){const m=document.getElementById('lb-modal');document.getElementById('lb-modal-title').textContent='Unlock '+name;document.getElementById('lb-modal-copy').textContent='قسم '+name+' ظاهر في Labora، لكن استخدام أدواته ومحتواه الكامل يحتاج اشتراكًا مناسبًا. اختاري الخطة المناسبة من خطط الاشتراك.';m.classList.add('open')}
-function lbChoosePlan(name){document.getElementById('lb-modal-title').textContent=name;document.getElementById('lb-modal-copy').textContent='دي واجهة اختيار الخطة. تفعيل الدفع والاشتراك الفعلي وربطه بحساب Appwrite محتاج إعداد بوابة الدفع والتحقق من حالة الاشتراك على الخادم.';document.getElementById('lb-modal').classList.add('open')}
-function lbCloseModal(){document.getElementById('lb-modal').classList.remove('open')}
-function lbSetPeriod(period,button){document.querySelectorAll('#labora-subscriptions [data-period]').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('#labora-subscriptions .lb-price').forEach(p=>{const v=p.querySelector('span');const small=p.querySelector('small');v.textContent=period==='yearly'?p.dataset.year:p.dataset.month;small.textContent=period==='yearly'?'/ year':'/ month'})}
-function lbShowLegacy(){document.body.classList.add('lb-legacy-mode');window.scrollTo(0,0)}
-function lbShowSubscriptions(){document.body.classList.remove('lb-legacy-mode');window.scrollTo(0,0)}
-</script></body></html>`);w.document.close()};
+  w.document.write(`<html dir="${E?'ltr':'rtl'}" lang="${E?'en':'ar'}"><head><meta charset="utf-8"><title>Labora</title></head><body style="font-family:serif;text-align:center;padding:50px;border:8px double #0a2551;margin:16px;color:#0a2551"><h1>${E?'Labora Academy':'أكاديمية لابورا'}</h1><h2>${t}</h2><p>${E?'This is to certify that':'تشهد المنصة بأن'}</p><h2>${esc((user&&user.name)||em())}</h2><p>${E?'has completed the training and passed the assessment. Score:':'أتمّ التدريب واجتاز التقييم. النتيجة:'} ${sc}</p><p>${d.toLocaleDateString(E?'en-GB':'ar-EG')}</p><p style="font-size:12px">${E?'Serial':'الرقم التسلسلي'}: ${no}<br>${E?'Internal platform certificate, not an official accreditation':'شهادة داخلية من المنصة، وليست اعتمادًا رسميًا'}</p><button onclick="print()">${E?'Print':'طباعة'}</button></div><style>
+
+/* Labora responsive refinement: dedicated phone, tablet and desktop layouts */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+button,a{ -webkit-tap-highlight-color:transparent }
+@media (min-width:721px){
+  body{font-size:17px}
+  .wrap, .hero-in{max-width:1080px}
+  .hg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+  .list h2.sec,.list .empty{grid-column:1/-1}
+  .hero h1{font-size:clamp(30px,3vw,42px)}
+  .hero img{width:180px}
+  .menu-btn{top:20px;inset-inline-start:24px}
+  #labora-subscriptions .lb-layout{grid-template-columns:230px minmax(0,1fr);gap:24px}
+  #labora-subscriptions .lb-main{min-width:0}
+  #labora-subscriptions .lb-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  #labora-subscriptions .lb-layout{grid-template-columns:250px minmax(0,1fr);gap:28px}
+  #labora-subscriptions .lb-sections{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  body{font-size:16px;line-height:1.65;padding-left:12px;padding-right:12px}
+  .wrap{width:100%;max-width:100%;margin:0 auto}
+  .hero{margin-left:-12px;margin-right:-12px;padding-bottom:24px}
+  .hero-in{padding-left:14px;padding-right:14px;gap:12px;align-items:center}
+  .hero img{width:92px!important;max-width:28vw}
+  .hero-t{min-width:0}
+  .hero h1{font-size:clamp(21px,6vw,28px);line-height:1.35;letter-spacing:0}
+  .hero p{font-size:14px;line-height:1.5}
+  .lang{top:10px;inset-inline-end:12px;font-size:12px;padding:4px 10px}
+  .menu-btn{width:42px;height:42px;top:calc(env(safe-area-inset-top,0px) + 9px);inset-inline-start:10px}
+  .tools{margin-top:14px}
+  .search{width:100%;min-width:0;padding:3px 10px}
+  .search input{font-size:15px;min-width:0}
+  .chips{gap:7px;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 8px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;font-size:13px;padding:5px 12px}
+  h2.sec{font-size:19px;margin:22px 0 9px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .t{border-radius:13px;border-right-width:5px}
+  .t-h{padding:12px 10px;gap:8px}
+  .t-en{font-size:16px;overflow-wrap:anywhere}
+  .t-ar{font-size:13px;line-height:1.45}
+  .pill{font-size:11px;padding:2px 8px;white-space:normal;text-align:center}
+  .chev{width:18px;height:18px}
+  .t-b{padding:0 12px 14px}
+  .fnote{font-size:14px;padding:10px 11px}
+  .tabs-in{padding:8px 12px;gap:6px}
+  .tab{font-size:13px;padding:5px 12px}
+  .hg,.opts,.opts.two{grid-template-columns:1fr!important;gap:9px}
+  .hc{padding:13px;border-radius:13px}
+  .hc b{font-size:17px}
+  .hc span{font-size:14px}
+  .rolebar-in{padding:8px 12px;gap:8px;flex-wrap:wrap}
+  .dp{width:min(88vw,340px)}
+  #authDlg[open]{padding:16px}
+  #authDlg[open] form{width:100%;max-width:390px}
+  .dlg{font-size:15px}
+  .dlg input,#authType{font-size:16px;min-height:46px}
+  .dlg .go{width:100%;min-height:46px}
+  /* subscriptions page: one clear column, no squeezed cards */
+  #labora-subscriptions{padding:10px!important;overflow-x:hidden}
+  #labora-subscriptions .lb-layout{display:flex!important;flex-direction:column!important;gap:12px!important}
+  #labora-subscriptions .lb-side{width:100%;min-width:0;margin:0!important;padding:12px!important}
+  #labora-subscriptions .lb-brand{display:flex;align-items:center;gap:9px;padding:0 2px 8px!important}
+  #labora-subscriptions .lb-brand-mark{width:42px!important;height:42px!important;flex:none}
+  #labora-subscriptions .lb-nav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overscroll-behavior-x:contain;gap:7px!important;padding:2px 0 7px!important;scrollbar-width:none}
+  #labora-subscriptions .lb-nav::-webkit-scrollbar{display:none}
+  #labora-subscriptions .lb-nav button{flex:0 0 auto!important;white-space:nowrap!important;font-size:12px!important;padding:9px 12px!important;min-height:40px}
+  #labora-subscriptions .lb-main{width:100%;min-width:0;padding:0!important}
+  #labora-subscriptions .lb-top{height:auto;min-height:48px;gap:8px;flex-wrap:wrap}
+  #labora-subscriptions .lb-search{width:min(65%,260px);min-width:0}
+  #labora-subscriptions .lb-hero{display:flex;align-items:center;gap:8px;min-height:unset!important;padding:18px 14px!important;border-radius:20px}
+  #labora-subscriptions .lb-hero h1{font-size:clamp(23px,6vw,30px)!important;line-height:1.3}
+  #labora-subscriptions .lb-hero p{font-size:13px!important;line-height:1.5}
+  #labora-subscriptions .lb-hero-art{font-size:54px!important;padding:0!important;flex:none}
+  #labora-subscriptions .lb-sections{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin:14px 0 18px!important}
+  #labora-subscriptions .lb-section-card{min-height:unset!important;padding:16px!important;border-radius:18px!important}
+  #labora-subscriptions .lb-illustration{height:68px!important;font-size:44px!important}
+  #labora-subscriptions .lb-section-card h3{font-size:17px!important}
+  #labora-subscriptions .lb-section-card p{font-size:13px!important;min-height:0!important;line-height:1.55}
+  #labora-subscriptions .lb-card-action{font-size:13px!important;min-height:42px}
+  #labora-subscriptions .lb-plans{padding:16px 12px!important;border-radius:18px!important}
+  #labora-subscriptions .lb-plans-head h2{font-size:20px!important}
+  #labora-subscriptions .lb-plan-grid{grid-template-columns:minmax(0,1fr)!important}
+  #labora-subscriptions .lb-plan{min-height:unset!important;padding:16px!important}
+  #labora-subscriptions .lb-plan h3{font-size:18px!important}
+}
+@media (max-width:380px){
+  .hero-in{gap:8px}
+  .hero img{width:76px!important}
+  .hero h1{font-size:21px}
+  .t-en{font-size:14px}
+  #labora-subscriptions .lb-hero-art{display:none}
+  #labora-subscriptions .lb-nav button{font-size:11px!important;padding:8px 9px!important}
+}
+
+</style></body></html>`);w.document.close()};
  const box=wc('','');h.append(box);
  const PT=['الجزء الأول: أنابيب سحب الدم وترتيب السحب','الجزء التاني: أخطاء ما قبل التحليل ورفض العينة','الجزء التالت: CBC وصورة الدم'];
 const PQ=[[
@@ -1135,4 +1227,14 @@ var busy=0;new MutationObserver(function(){if(busy)return;busy=1;try{pro2()}fina
 .t{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203v14a3%203%200%20006%200V3M7%203h10M9%209h6M9%2013h6%22/%3E%3C/svg%3E")}
 </style><style id="mat-css">.mat{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mat img.cv{width:150px;max-width:40%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1.5px solid var(--line)}.mat-t{flex:1;min-width:180px}.mat-t b{display:block;font-family:var(--f-head);font-size:17px;line-height:1.6}.mat-t span{color:var(--muted);font-size:14px}.mat-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.mat-b a,.mat-b button{text-decoration:none;display:inline-block}
 .vw{margin-top:12px}.vw img{width:100%;display:block;border-radius:12px;border:1.5px solid var(--line);background:#fff}.vw-n{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-family:var(--f-head)}.vw-n button:disabled{opacity:.4}
-.fq{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}.fq .q{margin:10px 0}.fq .o{display:flex;flex-direction:column;gap:6px;margin-top:6px}.fq .o button{font:inherit;text-align:start;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}.fq .o button.ok{background:var(--no-bg);color:var(--no-fg);border-color:var(--no-fg)}.fq .o button.no{background:var(--yes-bg);color:var(--yes-fg);border-color:var(--yes-fg)}.fq small{display:block;color:var(--muted)}</style></body></html>
+.fq{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}.fq .q{margin:10px 0}.fq .o{display:flex;flex-direction:column;gap:6px;margin-top:6px}.fq .o button{font:inherit;text-align:start;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}.fq .o button.ok{background:var(--no-bg);color:var(--no-fg);border-color:var(--no-fg)}.fq .o button.no{background:var(--yes-bg);color:var(--yes-fg);border-color:var(--yes-fg)}.fq small{display:block;color:var(--muted)}</style>
+<script>
+function lbToast(message){const t=document.getElementById('lb-toast');if(!t)return;t.textContent=message;t.classList.add('show');clearTimeout(window.__lbToastTimer);window.__lbToastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function lbOpenSection(name){const m=document.getElementById('lb-modal');document.getElementById('lb-modal-title').textContent='Unlock '+name;document.getElementById('lb-modal-copy').textContent='قسم '+name+' ظاهر في Labora، لكن استخدام أدواته ومحتواه الكامل يحتاج اشتراكًا مناسبًا. اختاري الخطة المناسبة من خطط الاشتراك.';m.classList.add('open')}
+function lbChoosePlan(name){document.getElementById('lb-modal-title').textContent=name;document.getElementById('lb-modal-copy').textContent='دي واجهة اختيار الخطة. تفعيل الدفع والاشتراك الفعلي وربطه بحساب Appwrite محتاج إعداد بوابة الدفع والتحقق من حالة الاشتراك على الخادم.';document.getElementById('lb-modal').classList.add('open')}
+function lbCloseModal(){document.getElementById('lb-modal').classList.remove('open')}
+function lbSetPeriod(period,button){document.querySelectorAll('#labora-subscriptions [data-period]').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('#labora-subscriptions .lb-price').forEach(p=>{const v=p.querySelector('span');const small=p.querySelector('small');v.textContent=period==='yearly'?p.dataset.year:p.dataset.month;small.textContent=period==='yearly'?'/ year':'/ month'})}
+function lbShowLegacy(){document.body.classList.add('lb-legacy-mode');window.scrollTo(0,0)}
+function lbShowSubscriptions(){document.body.classList.remove('lb-legacy-mode');window.scrollTo(0,0)}
+</script>
+</body></html>
